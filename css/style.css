@@ -1,0 +1,5 @@
+body{font-family:Arial;padding:20px;}
+nav a{margin:0 10px;text-decoration:none;font-weight:bold;}
+.carousel{max-width:600px;margin:auto;}
+.slide{width:100%;display:none;}
+button{padding:8px 12px;margin:5px;}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bài 1 - Carousel</title>
+<style>
+.carousel {
+  width: 600px;
+  margin: 50px auto;
+  overflow: hidden;
+  position: relative;
+}
+.slides {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+.slides img {
+  width: 600px;
+}
+button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+}
+.prev { left: 10px; }
+.next { right: 10px; }
+.dots {
+  text-align: center;
+  margin-top: 10px;
+}
+.dots span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: #ccc;
+  border-radius: 50%;
+  margin: 5px;
+  cursor: pointer;
+}
+.dots .active { background: #333; }
+</style>
+</head>
+<body>
+
+<div class="carousel">
+  <button class="prev" onclick="prev()">❮</button>
+  <div class="slides" id="slides">
+    <img src="img/HinhAnh1.jpg">
+    <img src="img/HinhAnh2.jpg">
+    <img src="img/HinhAnh3.jpg">
+    <img src="img/HinhAnh4.jpg">
+    <img src="img/HinhAnh5.jpg">
+    <img src="img/HinhAnh6.jpg">
+  </div>
+  <button class="next" onclick="next()">❯</button>
+</div>
+
+<div class="dots" id="dots"></div>
+
+<script>
+const slides = document.getElementById("slides");
+const total = slides.children.length;
+let index = 0;
+
+const dots = document.getElementById("dots");
+for (let i = 0; i < total; i++) {
+  const dot = document.createElement("span");
+  dot.onclick = () => go(i);
+  dots.appendChild(dot);
+}
+
+function update() {
+  slides.style.transform = `translateX(-${index * 600}px)`;
+  document.querySelectorAll(".dots span").forEach((d,i)=>{
+    d.classList.toggle("active", i === index);
+  });
+}
+
+function next() {
+  index = (index + 1) % total;
+  update();
+}
+
+function prev() {
+  index = (index - 1 + total) % total;
+  update();
+}
+
+function go(i) {
+  index = i;
+  update();
+}
+
+setInterval(next, 3000);
+update();
+</script>
+</body>
+</html>
